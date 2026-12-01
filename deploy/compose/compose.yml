@@ -62,7 +62,7 @@ services:
 
   kibana:
     profiles: [observability]
-    image: kibana:9.5.5
+    image: kibana:9.5.7
     depends_on:
       elasticsearch:
         condition: service_healthy
