@@ -3,7 +3,7 @@ name: opsdesk
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     # The password comes only from .env (git-ignored, template .env.example); without it nothing starts.
     env_file:
       - path: .env
