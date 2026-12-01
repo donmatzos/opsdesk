@@ -45,7 +45,7 @@ services:
   # services listen on 127.0.0.1 only. Needs ~2-3 GB RAM.
   elasticsearch:
     profiles: [observability]
-    image: elasticsearch:9.5.5
+    image: elasticsearch:9.5.7
     environment:
       discovery.type: single-node
       xpack.security.enabled: "false"
