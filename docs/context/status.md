@@ -13,6 +13,8 @@ Phase 5 merged (PR #10): MCP server in the backend (`/mcp`, stateless Streamable
 
 CI change merged (PR #11): push and PR run only `verify` (build + Sonar); context check, gitleaks, Trivy, Terraform, Helm, image, publish and deploy run only for pushes to `main`. Gitleaks therefore no longer runs on PRs: rely on the local pre-commit hook.
 
+Automatic CI switched off 2026-12-20 (`update/manual-ci`): every workflow is `workflow_dispatch` only, replacing the push/PR triggers above.
+
 Phase 6 merged (PR #13): new `ai` module (plain Java: runbook parser, BM25 index, `RunbookAssistant`, `MockLlmClient`, Azure OpenAI/AI Search REST adapters), 5 runbooks packaged into the jar, `POST /api/assist`, MCP tool `search_runbooks` (7 tools), profile `azure` (off, fails fast, tested against a fake server only), `infra/terraform/azure` (validate only, CI matrix). Local LLM decision: mock only. Checked locally: `./mvnw verify`, `tools/smoke-test.sh`, `tools/mcp-verify.sh`, terraform fmt/validate/tflint in Docker.
 
 Sonar cleanup merged (PR #15). `/api/assist` is open and unthrottled on purpose: close/throttle it before real use with profile `azure`.

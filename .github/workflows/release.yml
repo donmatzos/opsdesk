@@ -1,13 +1,15 @@
 # Tagged release: vX.Y.Z builds the jar, the container image and the Helm chart, publishes the image and the chart to GHCR and
 # attaches the jar and the chart to a GitHub release. Release images go to their own package (opsdesk-release): the cleanup in
 # ci.yml only keeps the newest 10 versions of the "opsdesk" package and must never see a release.
-# Routine: a PR sets the version (pom.xml and Chart.yaml version + appVersion) to X.Y.Z, the owner tags the merge commit, and the
-# next PR bumps pom.xml back to the next -SNAPSHOT. tools/release-check.sh refuses inconsistent versions.
+# Routine: a PR sets the version (pom.xml and Chart.yaml version + appVersion) to X.Y.Z, the owner tags the merge commit and starts
+# this workflow on the tag, and the next PR bumps pom.xml back to the next -SNAPSHOT. tools/release-check.sh refuses inconsistent versions.
+# MOCK: automatic CI is off to stay within the private plan's Actions minutes; start this workflow by hand
+# (Actions tab > Run workflow). Local checks: ./mvnw verify and the scripts in tools/.
+# Choose the vX.Y.Z tag (not a branch) under "Use workflow from".
 name: release
 
 on:
-  push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
 
 permissions: {}
 

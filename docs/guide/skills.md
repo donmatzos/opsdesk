@@ -5,7 +5,7 @@ For each skill area: what exists in the repository and where to look. "Mocked" m
 ## Operations
 | Skill | What it shows | Where |
 |---|---|---|
-| GitHub Actions | Build and test on every push; on `main` secret scan, Trivy, Helm and Terraform checks, image build, optional publish and deploy | [ci.yml](../../.github/workflows/ci.yml), [maven-verify.yml](../../.github/workflows/maven-verify.yml) |
+| GitHub Actions | Started by hand: build and test; on `main` secret scan, Trivy, Helm and Terraform checks, image build, optional publish and deploy | [ci.yml](../../.github/workflows/ci.yml), [maven-verify.yml](../../.github/workflows/maven-verify.yml) |
 | Docker | Multi-stage image, non-root, arbitrary user id, read-only root filesystem verified | [Dockerfile](../../Dockerfile), [tools/ci-smoke.sh](../../tools/ci-smoke.sh) |
 | Kubernetes, OpenShift, Helm | Chart with probes, Route and Ingress switch, NetworkPolicy, restricted security context, values per stage; checked with helm-unittest, kubeconform and a local kind cluster | [deploy/helm/opsdesk](../../deploy/helm/opsdesk), [tools/kind-verify.sh](../../tools/kind-verify.sh) |
 | DevSecOps | gitleaks, Trivy (files and image, SARIF to code scanning), SonarCloud, Dependabot, secrets only from the environment | [ci.yml](../../.github/workflows/ci.yml), [Dependabot](../../.github/dependabot.yml) |

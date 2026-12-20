@@ -1,6 +1,6 @@
 # Deploying opsdesk to OpenShift
 
-CI deploys `main` to an OpenShift namespace with Helm (`.github/workflows/ci.yml`, job `deploy-dev`). The job is
+A manually started CI run deploys `main` to an OpenShift namespace with Helm (`.github/workflows/ci.yml`, job `deploy-dev`). The job is
 off until you switch it on. Any OpenShift 4.x/5.x namespace works; the free **Red Hat Developer Sandbox** is enough.
 
 ## 1. Get a namespace (Developer Sandbox)

@@ -2,18 +2,11 @@
 # Every run builds the demo and checks it with axe-core in a real browser (tools/pages-a11y.sh); the deploy job only
 # runs on main and only when the repository variable PAGES_DEPLOY is "true" (and Pages source is "GitHub Actions").
 # No secrets are used: the demo contains no credentials and talks to no server.
+# MOCK: automatic CI is off to stay within the private plan's Actions minutes; start this workflow by hand
+# (Actions tab > Run workflow). Local checks: ./mvnw verify and the scripts in tools/.
 name: pages
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    paths:
-      - 'frontend/**'
-      - 'docs/guide/**'
-      - 'tools/pages-a11y.*'
-      - 'tools/contrast_check.py'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions: {}

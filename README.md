@@ -39,7 +39,7 @@ Dashed nodes are mocks. The tour in [docs/guide/architecture.md](docs/guide/arch
 ## What this shows
 | Skill | Where | Real or mock |
 |---|---|---|
-| GitHub Actions | [`.github/workflows/`](.github/workflows) (build, scans, image, publish, deploy, release, Pages) | real |
+| GitHub Actions | [`.github/workflows/`](.github/workflows) (build, scans, image, publish, deploy, release, Pages) | real, started by hand (no automatic runs) |
 | CI templating | [`ci/gitlab/`](ci/gitlab) shared template + variables-only consumer; reusable [`maven-verify.yml`](.github/workflows/maven-verify.yml) | GitLab mock, workflow real |
 | Jenkins | [`ci/jenkins/Jenkinsfile`](ci/jenkins/Jenkinsfile) | mock (parsed in CI) |
 | Docker | [`Dockerfile`](Dockerfile): multi-stage, non-root, arbitrary UID, read-only root verified | real |
