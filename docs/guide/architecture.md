@@ -26,7 +26,7 @@ An AI assistant such as Claude Code can look up services and work on incidents t
 `POST /api/assist` and the MCP tool `search_runbooks` search the [runbooks](../runbooks) with an in-memory BM25 index and answer with sources. If nothing matches, the answer says so and no model is called. The model behind it is a mock by default; the [Azure adapters](../../ai/src/main/java/at/donmatzos/opsdesk/ai) exist behind a Spring profile and are tested against a fake server only.
 
 ## 6. Build, scan, ship
-[GitHub Actions](../../.github/workflows/ci.yml) builds and tests on every push, and on `main` also runs gitleaks, Trivy, Helm checks and Terraform checks, builds the [container image](../../Dockerfile) (non-root, arbitrary UID) and can deploy it. The [Helm chart](../../deploy/helm/opsdesk) targets OpenShift (Route, restricted security context, NetworkPolicy) and plain Kubernetes (Ingress).
+[GitHub Actions](../../.github/workflows/ci.yml) is started by hand (no automatic runs, to save Actions minutes). It builds and tests, and on `main` also runs gitleaks, Trivy, Helm checks and Terraform checks, builds the [container image](../../Dockerfile) (non-root, arbitrary UID) and can deploy it. The [Helm chart](../../deploy/helm/opsdesk) targets OpenShift (Route, restricted security context, NetworkPolicy) and plain Kubernetes (Ingress).
 
 ## 7. Observe
 Micrometer metrics at `/actuator/prometheus` on a separate management port, JSON logs with trace ids that Filebeat ships to a local Elastic stack, and [Terraform](../../infra/terraform/datadog) for Datadog monitors and a dashboard (validated in CI, never applied).

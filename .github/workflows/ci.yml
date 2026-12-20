@@ -1,14 +1,12 @@
-# CI/CD. Push (any branch) and pull request run only `verify`: build + tests + Sonar (reusable workflow).
-# The full pipeline (context check, secret scan, Trivy repo + image, Terraform, Helm, container smoke test,
-# GHCR publish, OpenShift deploy) runs only for pushes to main, i.e. merges. Jobs skipped on branches and
-# PRs count as passed for required status checks.
+# MOCK: automatic CI is off to stay within the private plan's Actions minutes; start this workflow by hand
+# (Actions tab > Run workflow). Local checks: ./mvnw verify and the scripts in tools/.
+# On any branch a run does `verify` (build + tests + Sonar, reusable workflow). The full pipeline (context check,
+# secret scan, Trivy repo + image, Terraform, Helm, container smoke test, GHCR publish, OpenShift deploy) runs only
+# when the run is started on main.
 name: ci
 
 on:
-  push:
-    branches: ["**"]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,7 +31,7 @@ jobs:
 
   context-check:
     name: Context, contrast, guide and docs check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -45,7 +43,7 @@ jobs:
 
   secrets:
     name: Secret scan (gitleaks, full history)
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -59,7 +57,7 @@ jobs:
 
   trivy-fs:
     name: Trivy repository scan
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -96,7 +94,7 @@ jobs:
 
   terraform:
     name: Terraform ${{ matrix.dir }} (fmt, validate, tflint)
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     # MOCK: Datadog monitors/dashboard, Azure OpenAI/AI Search and AWX job templates are validated only; plan/apply never run (no accounts).
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -122,7 +120,7 @@ jobs:
 
   templates:
     name: Pipeline templates and Ansible (lint)
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     # MOCK: the GitLab template, Jenkinsfile and Ansible playbook are validated only; no GitLab, Jenkins or AWX runs them.
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -132,7 +130,7 @@ jobs:
 
   helm:
     name: Helm chart (lint, unit tests, schema)
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -143,7 +141,7 @@ jobs:
   image:
     name: Image (build, scan, smoke test)
     needs: [verify, trivy-fs, helm]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -205,7 +203,7 @@ jobs:
     # Only main, only when switched on, and only after every check (incl. the secret scan) is green.
     # The only job with packages: write; no branch or PR code runs with it.
     needs: [image, secrets, context-check]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PUBLISH_IMAGE == 'true'
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_IMAGE == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -259,7 +257,7 @@ jobs:
     # Switched on with the repository variable OPENSHIFT_DEPLOY=true; needs the published image.
     # Setup (Developer Sandbox, service account, secrets): deploy/openshift/README.md
     needs: publish
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.OPENSHIFT_DEPLOY == 'true'
+    if: github.ref == 'refs/heads/main' && vars.OPENSHIFT_DEPLOY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
